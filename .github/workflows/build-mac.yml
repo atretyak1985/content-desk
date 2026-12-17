@@ -34,4 +34,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" release/*.zip --title "Content Desk $GITHUB_REF_NAME" --notes "Unsigned build. After unzipping run: xattr -dr com.apple.quarantine \"/Applications/Content Desk.app\""
+        run: |
+          gh release create "$GITHUB_REF_NAME" release/*.zip \
+            --title "Content Desk $GITHUB_REF_NAME" \
+            --notes 'Unsigned build. After unzipping, run once: xattr -dr com.apple.quarantine "/Applications/Content Desk.app"'
