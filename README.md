@@ -9,6 +9,18 @@ A desktop app (Electron, macOS first) for running Andrii Tretiak's writing about
 
 ## Install on a Mac
 
+### From a release (no Node needed)
+
+Download the zip for your Mac (arm64 for Apple Silicon) from Releases, unzip, move `Content Desk.app` to `/Applications`, then run once:
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/Content Desk.app"
+```
+
+The build is not signed, so macOS blocks it until the quarantine flag is removed. Every push to main also builds the app in GitHub Actions (artifact `content-desk-mac`); a tag `v*` publishes a release.
+
+### From source
+
 ```bash
 git clone <this repo> content-desk && cd content-desk
 ./scripts/install-mac.sh
