@@ -1,0 +1,36 @@
+{
+  "name": "content-desk",
+  "productName": "Content Desk",
+  "version": "0.1.0",
+  "description": "Desktop app for Andrii's posts: LinkedIn and Substack articles, stats, pending replies, AI drafts and an article studio.",
+  "main": "electron/main.cjs",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on tcp:5173 && cross-env VITE_DEV=1 electron .\"",
+    "build": "vite build",
+    "start": "vite build && electron .",
+    "dist:mac": "vite build && electron-builder --mac --dir",
+    "test": "node --test test/*.test.cjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.4",
+    "wait-on": "^9.0.1"
+  },
+  "build": {
+    "appId": "dev.tretiak.contentdesk",
+    "productName": "Content Desk",
+    "files": ["electron/**", "dist/**", "package.json"],
+    "directories": { "output": "release" },
+    "mac": { "category": "public.app-category.productivity", "target": ["dir"], "identity": null }
+  }
+}
